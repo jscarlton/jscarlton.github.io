@@ -149,6 +149,7 @@ p { margin: 0 0 1rem; }
 .people { list-style: none; padding: 0; margin: 0; }
 .people li { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; margin-bottom: 1.75rem; }
 .people li > p { flex: 1 1 12rem; min-width: 0; }  /* text drops below the photo when space is tight */
+.people img, .people .initials { margin-top: 0.45rem; }  /* lines the photo up with the top of the name */
 .people img, .people .initials {
   width: 84px; height: 112px; border-radius: 3px; flex: none; object-fit: cover;
 }
