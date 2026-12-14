@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Letterhead for Pandoc · Stuart Carlton</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- Archived from https://www.jscarlton.net/post/letterhead-for-pandoc/ -->
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <div class="masthead">
+      <a class="site-name" href="index.html">Stuart Carlton</a>
+      <span class="profiles">
+        <a href="https://github.com/jscarlton/"><img src="files/icons/github.svg" alt="GitHub" width="22" height="22"></a>
+        <a href="https://scholar.google.com/citations?user=mdHWuPcAAAAJ&amp;hl=en"><img src="files/icons/googlescholar.svg" alt="Google Scholar" width="22" height="22"></a>
+      </span>
+    </div>
+    <nav aria-label="Main">
+      <a href="lab.html">Lab</a>
+      <a href="research.html">Research</a>
+      <a href="papers.html">Publications</a>
+      <a href="writing.html">Writing</a>
+      <a href="cv.html">CV</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="post">
+    <h1>Letterhead for Pandoc</h1>
+    <p class="meta">Apr 30, 2020 · <a href="writing.html#blog">All posts</a></p>
+<p>After meaning to for years, I finally sat down and made a <a href="https://pandoc.org">Pandoc</a> letterhead template. More accurately, I needed one for a support letter I was writing and I adapted <a href="https://blog.hartleygroup.org/2015/08/01/a-pandoc-template-for-letterhead/">this template from Scott Hartley</a>.</p>
+<p>If you aren’t familiar with Markdown, Pandoc, and LaTeX, that’s fine (better, probably): just close this tab and wait 2 years for my next post. If you aren’t familiar but you are a social scientist, it might be worth skimming Kieran Healy’s <em><a href="https://plain-text.co">Plain Person’s Guide to Plain Text Social Science</a></em>.</p>
+<p>If you are familiar, you can grab the template from <a href="https://github.com/jscarlton/letterhead">Github</a>. You’ll need to structure your letter a bit to make sure all of the requisite parts get included. Specifically, you’ll want to include a metadata block at the top of your letter and include the right header info.</p>
+<p>Here’s the metadata block:</p>
+<pre tabindex="0"><code>---
+size: 11pt
+sig:
+ include: yes
+ sign: yes
+ post: yes
+cc:
+---</code></pre>
+<p><code>Size</code> is the font size. 11pt is pretty good, 12 starts to get a bit big.</p>
+<p>There are several signature options in the <code>sig</code> chunk. Each of these can be turned off by leaving them blank or turned on by adding any text to the line.</p>
+<ul>
+<li><code>include</code>: should the signature block (i.e., the “Sincerely”, signature image, and job title) be included?</li>
+<li><code>sign</code>: should the signature image be included?</li>
+<li><code>post</code>: should my job title printed after my name?</li>
+</ul>
+<p><code>cc:</code> any text here will be rendered in a cc line at the end of the letter.</p>
+<p>Here’s the header:
+</p>
+<pre tabindex="0"><code>| Someone
+| 123 Some St.
+| Anywhere, IN 12345</code></pre>
+<p><code>\today</code> prints today’s date and the lines prefaced with <code>|</code> create the address block for the recipient.</p>
+<p>That’s about it. Call that template from Pandoc when you’re converting to pdf and you’ll have a <a href="files/blog/letterhead-example.pdf">nicely formatted letter</a>, ready to go!</p>
+    </article>
+  </main>
+
+  <footer>
+    <p>This is my personal site, so none of it should be taken as the official word of my employer.<br>
+    Hand-written HTML, <a href="https://jeffhuang.com/designed_to_last/">designed to last</a>.</p>
+  </footer>
+</body>
+</html>
