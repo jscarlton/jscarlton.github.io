@@ -103,7 +103,7 @@ df &lt;- read_csv(
   theme(panel.grid.minor = element_blank())
 </code></pre>
 
-<p><img src="files/blog/logistic_facet.webp" alt="Faceted logistic regression models" /></p>
+<p><img src="files/blog/logistic_facet.png" alt="Faceted logistic regression models" /></p>
 
 <h3 id="use-position-nudge-to-plot-multiple-models-at-once">Use <code>position_nudge</code> to plot multiple models at once</h3>
 
@@ -127,7 +127,7 @@ ggplot(df, aes(x = odds, y = predictor, color = response)) +
   theme(panel.grid.minor = element_blank())
 </code></pre>
 
-<p><img src="files/blog/logistic_nudge.webp" alt="Faceted logistic regression models" /></p>
+<p><img src="files/blog/logistic_nudge.png" alt="Faceted logistic regression models" /></p>
 
 <p>Again, beautifying is left as an exercise to the reader. For completeness, you can find a version of the R script <a href="https://github.com/jscarlton/dotplotComparisons/blob/master/odds_ratios.r">on GitHub</a> or pasted right here:</p>
 

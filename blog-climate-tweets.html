@@ -68,39 +68,39 @@
 
 <p>Looking for patterns in the tweets, you can see that it trended downward over the period, especially if you account for the fact that people tweet less on the weekend. This might be a sign that the tweeting was driven by some news event(s):</p>
 
-<p><img src="files/blog/climate_tweets_tweetfreq.webp" alt="Line chart of daily tweet counts about climate change over the study period" /></p>
+<p><img src="files/blog/climate_tweets_tweetfreq.png" alt="Line chart of daily tweet counts about climate change over the study period" /></p>
 
 <h2 id="word-frequencies">Word frequencies</h2>
 
 <p>Since my goal is to try to get a rough sense of 122,379 tweets have to say, I thought looking at word frequencies would be a good place to start. Here are the top 10 words mentioned in the tweets, after removing common words like &ldquo;the&rdquo;, and &ldquo;and&rdquo;; the words &ldquo;climate&rdquo;, &ldquo;change&rdquo;, &ldquo;global&rdquo;, and &ldquo;warming&rdquo;; and numbers:</p>
 
-<p><img src="files/blog/climate_tweets_wordfreq.webp" alt="Bar chart of the ten most frequent words in the tweets" /></p>
+<p><img src="files/blog/climate_tweets_wordfreq.png" alt="Bar chart of the ten most frequent words in the tweets" /></p>
 
 <p>Given that these tweets were from May, 2017, I was pretty surprised to see that Obama was the most commonly mentioned word! Comparing tweets that mention Obama to tweets that mention Trump might be an interesting future exercise, but for now I&rsquo;ll say this: Twitter is a strange place.</p>
 
 <p>Another way to visualize word frequencies is through wordclouds. They are pretty and interesting, though maybe not the most analytically rigorous graphs around. Here&rsquo;s a wordcloud with the top 200 words used in the tweets, again excluding common words, climate/change/global/warming, and numbers:</p>
 
-<p><img src="files/blog/climate_tweets_wordcloud.webp" alt="Word cloud of the most frequent words in the tweets" /></p>
+<p><img src="files/blog/climate_tweets_wordcloud.png" alt="Word cloud of the most frequent words in the tweets" /></p>
 
 <p>Now we&rsquo;re starting to get a more detailed picture of the language that people used when they tweeted about climate change.</p>
 
 <p>We can do the same thing with hashtags. Here are the top 15 hashtags used in the tweets, with nothing filtered out:</p>
 
-<p><img src="files/blog/climate_tweets_hashtags_top.webp" alt="Bar chart of the most frequent hashtags" /></p>
+<p><img src="files/blog/climate_tweets_hashtags_top.png" alt="Bar chart of the most frequent hashtags" /></p>
 
 <p>And here are the top 200 hastags in a wordcloud:</p>
 
-<p><img src="files/blog/climate_tweets_hashtag_cloud.webp" alt="Word cloud of hashtags" /></p>
+<p><img src="files/blog/climate_tweets_hashtag_cloud.png" alt="Word cloud of hashtags" /></p>
 
 <p>Of course, looking at a single word only tells you so much about a body of text. Looking at two words (&ldquo;bigrams&rdquo;) at a time can give a bit more context. Here are the top 10 bigrams, again after removing common words, &ldquo;climate change&rdquo;, and &ldquo;global warming&rdquo;. I didn&rsquo;t remove numbers this time because if a number is being used as part of a phrase, it might be interesting:</p>
 
-<p><img src="files/blog/climate_tweets_bigrams_counts.webp" alt="Bar chart of the most frequent word pairs" /></p>
+<p><img src="files/blog/climate_tweets_bigrams_counts.png" alt="Bar chart of the most frequent word pairs" /></p>
 
 <p>Some of these words struck me as a bit strange, so I googled 14 car convoy to see if I could make heads or tails of it. It turns out that Barack Obama recently <a href="https://www.upi.com/Top_News/World-News/2017/05/09/Obama-defends-Paris-climate-agreement-during-Milan-speech/2641494345794/">gave a speech in Milan</a> that touched on climate change. Apparently, people on twitter enjoyed pointing out the irony of the fact that Obama (supposedly&hellip;this is the internet, afterall) took a private jet and a 14-car convoy to give a speech on climate change. Ha ha. Given that this happened on May 9, I suspect it might have been one of the news events driving the tweets early in the week, but I&rsquo;ll leave a detailed analysis of that for another day.</p>
 
 <p>Interestingly, by analyzing two words at a time instead of one, I was able to get a lot better understanding of what was going on in this body of tweets. However, what was going on beyond Obama&rsquo;s speech? Let&rsquo;s look at the <em>top 20</em> bigrams to see if we can figure it out:</p>
 
-<p><img src="files/blog/climate_tweets_bigrams_counts_20.webp" alt="Bar chart of the twenty most frequent word pairs" /></p>
+<p><img src="files/blog/climate_tweets_bigrams_counts_20.png" alt="Bar chart of the twenty most frequent word pairs" /></p>
 
 <p>There&rsquo;s some noise in here that doesn&rsquo;t make much sense by itself (I&rsquo;ll save trigram analysis for another time!). However, Rex Tillerson&rsquo;s signing of the <a href="https://www.state.gov/e/oes/rls/other/2017/270802.htm">Fairbanks Declaration</a> makes an appearance, as does Gloria Steinem, who <a href="https://www.refinery29.com/2017/05/153643/gloria-steinem-exclusive-interview-create-cultivate-conference">gave an interview</a> in which she said &ldquo;if we had not been systematically forcing women to have children they don&rsquo;t want or can&rsquo;t care for over the 500 years of patriarchy, we wouldn&rsquo;t have the climate problems that we have. That&rsquo;s the fundamental cause of climate change.&rdquo;</p>
 
@@ -108,7 +108,7 @@
 
 <p>You can also visualize the bigrams using a network diagram to see the relationship between many of the bigrams at once. Here&rsquo;s a diagram with all of the bigrams that occurred more than 400 times in the tweets. The arrows show which words preceeded which:</p>
 
-<p><img src="files/blog/climate_tweets_bigrams_network.webp" alt="Network diagram of common word pairs" /></p>
+<p><img src="files/blog/climate_tweets_bigrams_network.png" alt="Network diagram of common word pairs" /></p>
 
 <p>If nothing else, this yields some interesting google search terms. For example, &ldquo;dramatic venice sculpture&rdquo; led me to a story about a, well, <a href="https://mashable.com/2017/05/15/venice-hands-sculpture-sea-level-rise/#Luctw8iO1iqx">dramatic sculpture in Venice</a> that&rsquo;s supposed to call attention to sea-level rise. &ldquo;Scientists build miniature worlds&rdquo; led me to an interesting story about <a href="https://www.nytimes.com/2017/05/11/science/climate-change-simulation-miniature-world.html?rref=collection%2Fsectioncollection%2Fscience&amp;_r=0">scientists using minature ecosystems</a> to simulate the impacts of climate change.</p>
 
