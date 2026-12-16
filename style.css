@@ -134,6 +134,7 @@ p { margin: 0 0 1rem; }
   border-left: 2px solid var(--rule);
 }
 .items .meta { display: block; }
+.items li > a { padding-block: 2px; }  /* makes single-line titles at least 24px tall to tap (WCAG 2.5.8) */
 
 .projects { padding-left: 1.1rem; }
 .projects li { margin-bottom: 0.6rem; }
