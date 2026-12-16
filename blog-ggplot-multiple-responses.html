@@ -103,7 +103,7 @@ df &lt;- read_csv(
   theme(panel.grid.minor = element_blank())
 </code></pre>
 
-<p><img src="files/blog/logistic_facet.png" alt="Faceted logistic regression models" /></p>
+<p><img src="files/blog/logistic_facet.png" alt="Three side-by-side panels, one per response variable, each plotting odds ratios with confidence intervals for predictors A, B, and C on a log scale, with a dashed line at 1. Predictor C is below 1 for responses 1 and 2; predictor A is above 1 for all three responses, with a very wide interval for response 1." /></p>
 
 <h3 id="use-position-nudge-to-plot-multiple-models-at-once">Use <code>position_nudge</code> to plot multiple models at once</h3>
 
@@ -127,7 +127,7 @@ ggplot(df, aes(x = odds, y = predictor, color = response)) +
   theme(panel.grid.minor = element_blank())
 </code></pre>
 
-<p><img src="files/blog/logistic_nudge.png" alt="Faceted logistic regression models" /></p>
+<p><img src="files/blog/logistic_nudge.png" alt="The same odds ratios on a single plot: for each of predictors A, B, and C, three points with confidence intervals are stacked slightly apart and colored by response (red, green, and blue for responses 1 to 3), with a dashed line at odds of 1." /></p>
 
 <p>Again, beautifying is left as an exercise to the reader. For completeness, you can find a version of the R script <a href="https://github.com/jscarlton/dotplotComparisons/blob/master/odds_ratios.r">on GitHub</a> or pasted right here:</p>
 
