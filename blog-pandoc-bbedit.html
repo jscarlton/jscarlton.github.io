@@ -2,67 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Calling Pandoc from BBEdit · Stuart Carlton</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <!-- Archived from https://www.jscarlton.net/post/calling-pandoc-from-bbedit/ -->
+  <title>Moved · Stuart Carlton</title>
+  <!-- Old URL, kept so links keep working. The page now lives at blog/2020-04-30-pandoc-bbedit.html. -->
+  <meta http-equiv="refresh" content="0; url=blog/2020-04-30-pandoc-bbedit.html">
+  <link rel="canonical" href="https://stuartcarlton.net/blog/2020-04-30-pandoc-bbedit.html">
+  <meta name="robots" content="noindex">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header>
-    <div class="masthead">
-      <a class="site-name" href="index.html">Stuart Carlton</a>
-      <span class="profiles">
-        <a href="https://github.com/jscarlton/"><img src="files/icons/github.svg" alt="GitHub" width="22" height="22"></a>
-        <a href="https://scholar.google.com/citations?user=mdHWuPcAAAAJ&amp;hl=en"><img src="files/icons/googlescholar.svg" alt="Google Scholar" width="22" height="22"></a>
-      </span>
-    </div>
-    <nav aria-label="Main">
-      <a href="lab.html">Lab</a>
-      <a href="research.html">Research</a>
-      <a href="papers.html">Publications</a>
-      <a href="talks.html">Talks</a>
-      <a href="blog.html">Blog</a>
-      <a href="cv.html">CV</a>
-    </nav>
-  </header>
-
-  <main id="main">
-    <article class="post">
-    <h1>Calling Pandoc from BBEdit</h1>
-    <p class="meta">Apr 30, 2020 · <a href="blog.html">All posts</a></p>
-<p>While I was <a href="blog-pandoc-letterhead.html">futzing with letterheads</a>, I also wrote a very quick shell script to convert the current file in BBEdit (my text edtor of choice<sup class="footnote-ref" id="fnref:BBEdit-is-Mac-on"><a href="#fn:BBEdit-is-Mac-on">1</a></sup>) to a pdf. Here&rsquo;s the entire script:</p>
-
-<pre tabindex="0"><code>#!/bin/bash
-pandoc -o &quot;${BB_DOC_PATH%%.*}&quot;.pdf &quot;$BB_DOC_PATH&quot;  --pdf-engine=xelatex --template=/Your/Template/Path/Here/carlton-iisg-letterhead.template
-</code></pre>
-
-<p><code>BB_DOC_PATH%%.*</code> is the path of the currently open document, which is a variable set by the BBEdit command-line tools. This script takes that path and executes a basic Pandoc conversion, keeping your old file and creating a .pdf with the same filename. If you put this in your Library &gt; Application Support &gt; BBEdit &gt; Scripts folder, you can execute the script from BBEdit&rsquo;s script menu:</p>
-
-<p><img src="files/blog/pandoc-script-screenshot.png" alt="Screenshot of BBEdit editing a Markdown letter, with the Scripts menu open and &quot;Pandoc PDF Letter&quot; highlighted." /></p>
-
-<p>You can even assign a keyboard shortcut if you&rsquo;re the type who writes so many letters that a keyboard shortcut makes sense.</p>
-
-<p>Anyway, this script is <a href="https://github.com/jscarlton/miscellaneous-scripts">also on Github</a> if you really want it. Go nuts!</p>
-<div class="footnotes">
-
-<hr />
-
-<ol>
-<li id="fn:BBEdit-is-Mac-on">BBEdit is Mac-only, so you&rsquo;ll have to adapt it if you&rsquo;re using a different OS <a class="footnote-return" href="#fnref:BBEdit-is-Mac-on"><span aria-label="Back to text">↩</span></a></li>
-</ol>
-</div>
-    <nav class="post-nav" aria-label="Older and newer posts">
-      <a class="older" href="blog-pandoc-letterhead.html"><span aria-hidden="true">← </span>Older: Letterhead for Pandoc</a>
-    </nav>
-    </article>
-  </main>
-
-  <footer>
-    <p>HTML and CSS, <a href="https://jeffhuang.com/designed_to_last/">designed to last</a>.</p>
-  </footer>
+  <p>This page has moved to <a href="blog/2020-04-30-pandoc-bbedit.html">blog/2020-04-30-pandoc-bbedit.html</a>.</p>
 </body>
 </html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visualizing odds ratios · Stuart Carlton</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- Archived from https://www.jscarlton.net/post/2015-10-24VisualizingLogistic/ -->
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <div class="masthead">
+      <a class="site-name" href="../index.html">Stuart Carlton</a>
+      <span class="profiles">
+        <a href="https://github.com/jscarlton/"><img src="../files/icons/github.svg" alt="GitHub" width="22" height="22"></a>
+        <a href="https://scholar.google.com/citations?user=mdHWuPcAAAAJ&amp;hl=en"><img src="../files/icons/googlescholar.svg" alt="Google Scholar" width="22" height="22"></a>
+      </span>
+    </div>
+    <nav aria-label="Main">
+      <a href="../lab.html">Lab</a>
+      <a href="../research.html">Research</a>
+      <a href="../papers.html">Publications</a>
+      <a href="../talks.html">Talks</a>
+      <a href="./">Blog</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="post">
+    <h1>Visualizing odds ratios</h1>
+    <p class="meta">Oct 24, 2015 · <a href="./">All posts</a></p>
+<p>Although I haven&rsquo;t had a chance to write it up yet, I like to use <a href="2015-07-15-dot-plot-cis.html">dot plots with confidence intervals</a> to visualize regression results, as well. For example, here&rsquo;s a figure from a recent paper (click for full size):</p>
+
+<p><a href="../files/blog/hellbMultipleRegressions.png"><img src="../files/blog/hellbMultipleRegressions.png" width="1200" height="1500" alt="Two side-by-side dot plots of regression coefficients with confidence intervals, comparing residents (light dots) and landowners (dark red dots) on two outcomes: 'The hellbender is important to the ecosystem' (adjusted R-squared .486 for residents, .531 for landowners) and 'Government money should be spent to protect the hellbender' (.396 and .388). Knowing the hellbender is native has the largest positive effect on importance, around 0.6; mutualistic wildlife-rights orientation is positive on both outcomes; hellbender events attended has very wide intervals crossing zero."></a></p>
+
+<p>I like how this figure compactly presents four models, allowing for easy comparison. It&rsquo;s a nice complement to regression tables.</p>
+
+<p>Logistic regression presents a problem for this type of graph because odds ratios <a href="https://andrewpwheeler.wordpress.com/2013/10/26/odds-ratios-need-to-be-graphed-on-log-scales/">typically should be plotted on log scales</a>, not linear. Fortunately, this is pretty easy to do in R and ggplot2. The trick is to use <code>coord_trans(x = "log10")</code> to transform the axis. There are other ways to do it (e.g., <code>scale_x_log10()</code>), but this works with using <code>scale_x_continuous</code> to set the tick marks and labels.</p>
+
+<p>Here&rsquo;s an example (click for full size):</p>
+
+<p><a href="../files/blog/boxturtle-log.png"><img src="../files/blog/boxturtle-log.png" width="2400" height="1200" alt="Dot plot of odds ratios with confidence intervals on a log scale for 'Intention to remove box turtles from the road,' with a dashed line at 1. Past encounter has the largest odds ratio, about 2.2, with a wide interval from about 0.75 to 6.6. Mutualism toward non-hunting wildlife experiences is about 1.3. Negative attitudes toward box turtles (about 0.66) and gender (about 0.59) are below 1. Age and education sit at about 1. Model p &lt; 0.001, pseudo R-squared 0.10."></a></p>
+
+<p>And here&rsquo;s the code:</p>
+
+<pre tabindex="0"><code>library(ggplot2)
+
+# Create labels
+boxLabels = c("Past encounter", "Mutualism WVO:\nNon-hunting wildlife experiences", "Domination WVO:\nEthics of hunting", "Domination WVO:\nWildlife management", "Age", "Education", "Negative attitudes toward box turtles", "Gender")
+
+# Enter summary data. boxOdds are the odds ratios (calculated elsewhere), boxCILow is the lower bound of the CI, boxCIHigh is the upper bound.
+
+df &lt;- data.frame(
+  yAxis = length(boxLabels):1,
+  boxOdds = c(2.23189,1.315737,1.22866,.8197413,.9802449,.9786673,.6559005,.5929812),
+  boxCILow = c(.7543566,1.016,.9674772,.6463458,.9643047,.864922,.4965308,.3572142),
+  boxCIHigh = c(6.603418,1.703902,1.560353,1.039654,.9964486,1.107371,.8664225,.9843584)
+)
+
+# Plot
+p &lt;- ggplot(df, aes(x = boxOdds, y = yAxis))
+p + geom_vline(aes(xintercept = 1), size = .25, linetype = "dashed") +
+  geom_errorbarh(aes(xmax = boxCIHigh, xmin = boxCILow), size = .5, height = .2, color = "gray50") +
+  geom_point(size = 3.5, color = "orange") +
+  theme_bw() +
+  theme(panel.grid.minor = element_blank()) +
+  scale_y_continuous(breaks = yAxis, labels = boxLabels) +
+  scale_x_continuous(breaks = seq(0,7,1) ) +
+  coord_trans(x = "log10") +
+  ylab("") +
+  xlab("Odds ratio (log scale)") +
+  annotate(geom = "text", y =1.1, x = 3.5, label ="Model p &lt; 0.001\nPseudo R^2 = 0.10", size = 3.5, hjust = 0) + ggtitle("Intention to remove box turtles from the road")
+</code></pre>
+    <nav class="post-nav" aria-label="Older and newer posts">
+      <a class="older" href="2015-07-15-dot-plot-cis.html"><span aria-hidden="true">← </span>Older: Visualizing confidence intervals in dot plots</a>
+      <a class="newer" href="2015-12-02-monthly-mean-weather.html">Newer: Monthly mean weather data<span aria-hidden="true"> →</span></a>
+    </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p>HTML and CSS, <a href="https://jeffhuang.com/designed_to_last/">designed to last</a>.</p>
+  </footer>
+</body>
+</html>

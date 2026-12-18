@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monthly mean weather data · Stuart Carlton</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- Archived from https://www.jscarlton.net/post/2015-12-02MonthlyMean/ -->
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <div class="masthead">
+      <a class="site-name" href="../index.html">Stuart Carlton</a>
+      <span class="profiles">
+        <a href="https://github.com/jscarlton/"><img src="../files/icons/github.svg" alt="GitHub" width="22" height="22"></a>
+        <a href="https://scholar.google.com/citations?user=mdHWuPcAAAAJ&amp;hl=en"><img src="../files/icons/googlescholar.svg" alt="Google Scholar" width="22" height="22"></a>
+      </span>
+    </div>
+    <nav aria-label="Main">
+      <a href="../lab.html">Lab</a>
+      <a href="../research.html">Research</a>
+      <a href="../papers.html">Publications</a>
+      <a href="../talks.html">Talks</a>
+      <a href="./">Blog</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="post">
+    <h1>Monthly mean weather data</h1>
+    <p class="meta">Dec 2, 2015 · <a href="./">All posts</a></p>
+<p>I&rsquo;m creating some climate data graphs for an extension project I&rsquo;m working on and need a way to directly access monthly mean temperature data for a given location. I wrote a Python script as a hacky way to do it. The script is up on <a href="https://github.com/jscarlton/monthly-mean-temperatures">GitHub</a>.</p>
+
+<p>Basically, the script uses <code>urllib</code> to query <a href="https://www.wunderground.com">Weather Underground</a> for historical data for a given weather station over a given range of years. When you execute the script, it will ask you for the following:</p>
+
+<ol>
+<li>A 4-letter <a href="https://en.wikipedia.org/wiki/International_Civil_Aviation_Organization_airport_code">ICAO</a> airport code. Wikipedia has a list of airport codes for the <a href="https://en.wikipedia.org/wiki/List_of_airports_by_ICAO_code:_K">contiguous United States</a>, <a href="https://en.wikipedia.org/wiki/List_of_airports_by_ICAO_code:_P#PA">Alaska</a>, and <a href="https://en.wikipedia.org/wiki/List_of_airports_by_ICAO_code:_P#PH_-_Hawaii">Hawaii</a>. Note that Weather Underground may not have data for all of the stations. I haven&rsquo;t found any where they don&rsquo;t, but I haven&rsquo;t exhaustively tested, either</li>
+<li>A starting year. The Weather Underground database goes from 1948–present, although there may be missing months or years for some stations.</li>
+<li>An ending year. This can be the same as the starting year. If your ending year is earlier than your starting year, the script will execute but nothing will happen.</li>
+</ol>
+
+<p>Once you enter a station, starting, and ending year, the script will create a data directory (assuming it doesn&rsquo;t already exist) and create a file called historicalMonthlyMeans_STATION_STARTYEAR-ENDYEAR.csv. The csv will have the year, month, station, and mean temperature for the years that you entered.</p>
+
+<p>Note that the script is slow since it runs each query one after another. Patience remains a virtue.</p>
+    <nav class="post-nav" aria-label="Older and newer posts">
+      <a class="older" href="2015-10-24-visualizing-odds-ratios.html"><span aria-hidden="true">← </span>Older: Visualizing odds ratios</a>
+      <a class="newer" href="2016-04-28-mean-proportions.html">Newer: Using operators and mean() to summarize Likert data<span aria-hidden="true"> →</span></a>
+    </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p>HTML and CSS, <a href="https://jeffhuang.com/designed_to_last/">designed to last</a>.</p>
+  </footer>
+</body>
+</html>

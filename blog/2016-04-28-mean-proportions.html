@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using operators and mean() to summarize Likert data · Stuart Carlton</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- Archived from https://www.jscarlton.net/post/2016-04-28MeanProportions/ -->
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <div class="masthead">
+      <a class="site-name" href="../index.html">Stuart Carlton</a>
+      <span class="profiles">
+        <a href="https://github.com/jscarlton/"><img src="../files/icons/github.svg" alt="GitHub" width="22" height="22"></a>
+        <a href="https://scholar.google.com/citations?user=mdHWuPcAAAAJ&amp;hl=en"><img src="../files/icons/googlescholar.svg" alt="Google Scholar" width="22" height="22"></a>
+      </span>
+    </div>
+    <nav aria-label="Main">
+      <a href="../lab.html">Lab</a>
+      <a href="../research.html">Research</a>
+      <a href="../papers.html">Publications</a>
+      <a href="../talks.html">Talks</a>
+      <a href="./">Blog</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="post">
+    <h1>Using operators and mean() to summarize Likert data</h1>
+    <p class="meta">Apr 28, 2016 · <a href="./">All posts</a></p>
+<p>I remain an R newbie, so when I saw <a href="https://twitter.com/drsimonj/status/725082018837630979/photo/1">this tweet</a> from <a href="https://twitter.com/drsimonj/">Simon Jackson</a> it kinda blew my mind. You can use <a href="https://www.statmethods.net/management/operators.html">logical operators</a> with the <code>mean()</code> command to check the proportion of a vector that meets the criteria described by the operators. For example, you can look at what proportion of of a group of numbers is above, say, 900:</p>
+
+<pre tabindex="0"><code><code>sample &lt;- c(1234,1600,900,856,NA,1)
+mean(sample &gt; 900, na.rm = TRUE)
+
+## [1] 0.4
+</code>
+</code></pre>
+
+<p>This is particularly handy for summarizing Likert-type data. For example, I often have to check what percentage of respondents agreed with a statement. This would normally require adding all of those who agreed + those who strongly agreed with the statement and dividing by the number of respondents. The <code>mean()</code> + operators technique makes the process a bit easier.</p>
+
+<p>First, let&rsquo;s create fake Likert-type data, assuming a 5-point scale from strongly disagree to strongly agree. For illustration, I&rsquo;ll make 40% of the 20 responses either &ldquo;somewhat agree&rdquo; (4) or &ldquo;strongly agree&rdquo; (5) and 35% &ldquo;somewhat disagree&rdquo; (2) or &ldquo;strongly disagree&rdquo; (1):</p>
+
+<pre tabindex="0"><code><code>likertData &lt;- c(1,1,5,4,5,3,3,2,NA,1,2,5,5,4,3,3,4,2,NA,3,1,5)
+</code>
+</code></pre>
+
+<p>All of those who chose 4 or 5 agree with a statment. Find the proportion using <code>mean()</code> and operators:</p>
+
+<pre tabindex="0"><code><code>mean(likertData &gt; 3, na.rm = TRUE)
+
+## [1] 0.40
+
+mean(likertData &lt; 3, na.rm = TRUE)
+
+## [1] 0.35
+</code>
+</code></pre>
+
+<p>Maybe you want to see how many people gave extreme answers:</p>
+
+<pre tabindex="0"><code><code>mean(likertData == 1 | likertData == 5, na.rm = TRUE)
+
+## [1] 0.45
+</code>
+</code></pre>
+
+<p>And so on.</p>
+
+<p>Thanks to Simon for pointing that out. Of course, had I bothered to <a href="https://en.wikipedia.org/wiki/RTFM">RTFM</a>, I&rsquo;d have seen that &ldquo;Currently there are methods for numeric/logical vectors and date, date-time and time interval objects&rdquo; <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html">right at the top</a>&hellip;</p>
+    <nav class="post-nav" aria-label="Older and newer posts">
+      <a class="older" href="2015-12-02-monthly-mean-weather.html"><span aria-hidden="true">← </span>Older: Monthly mean weather data</a>
+      <a class="newer" href="2016-06-14-dplyr-rename.html">Newer: Using dplyr and pipes to rename variables<span aria-hidden="true"> →</span></a>
+    </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p>HTML and CSS, <a href="https://jeffhuang.com/designed_to_last/">designed to last</a>.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog · Stuart Carlton</title>
+  <meta name="description" content="Occasional blog posts by Stuart Carlton.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <div class="masthead">
+      <a class="site-name" href="../index.html">Stuart Carlton</a>
+      <span class="profiles">
+        <a href="https://github.com/jscarlton/"><img src="../files/icons/github.svg" alt="GitHub" width="22" height="22"></a>
+        <a href="https://scholar.google.com/citations?user=mdHWuPcAAAAJ&amp;hl=en"><img src="../files/icons/googlescholar.svg" alt="Google Scholar" width="22" height="22"></a>
+      </span>
+    </div>
+    <nav aria-label="Main">
+      <a href="../lab.html">Lab</a>
+      <a href="../research.html">Research</a>
+      <a href="../papers.html">Publications</a>
+      <a href="../talks.html">Talks</a>
+      <a href="./" aria-current="page">Blog</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Blog</h1>
+
+    <!--
+      ADDING A POST
+      1. In this blog/ folder, copy the newest post to YYYY-MM-DD-short-name.html
+         (the date it's posted). Change its <title>, <h1>, date, and body. Images go
+         in files/blog/ and are linked as ../files/blog/name.png. In its "Older / Newer" links at the bottom, point
+         "Older" at the post that used to be newest, and drop the "Newer" link.
+      2. In the post that used to be newest, add a "Newer" link to the new post.
+      3. Here: add a teaser for the new post at the top of "Recent", and delete the
+         bottom teaser so Recent keeps 3.
+      4. Here: add the post at the front of its year in "All posts" (start a new
+         <h3> + <ul> for a new year).
+    -->
+
+    <!-- ============ RECENT: newest 3 posts, with a short excerpt ============ -->
+    <h2>Recent</h2>
+
+    <article class="teaser">
+      <p class="meta"><time datetime="2020-04-30">April 30, 2020</time></p>
+      <h3><a href="2020-04-30-pandoc-bbedit.html">Calling Pandoc from BBEdit</a></h3>
+      <p>While I was futzing with letterheads, I also wrote a very quick shell script to convert the current file in BBEdit (my text editor of choice) to a PDF.</p>
+      <p class="more"><a href="2020-04-30-pandoc-bbedit.html">Continue reading<span class="visually-hidden"> “Calling Pandoc from BBEdit”</span> <span aria-hidden="true">→</span></a></p>
+    </article>
+
+    <article class="teaser">
+      <p class="meta"><time datetime="2020-04-30">April 30, 2020</time></p>
+      <h3><a href="2020-04-30-pandoc-letterhead.html">Letterhead for Pandoc</a></h3>
+      <p>After meaning to for years, I finally sat down and made a Pandoc letterhead template. More accurately, I needed one for a support letter I was writing and I adapted this template from Scott Hartley.</p>
+      <p class="more"><a href="2020-04-30-pandoc-letterhead.html">Continue reading<span class="visually-hidden"> “Letterhead for Pandoc”</span> <span aria-hidden="true">→</span></a></p>
+    </article>
+
+    <article class="teaser">
+      <p class="meta"><time datetime="2018-02-26">February 26, 2018</time></p>
+      <h3><a href="2018-02-26-blogdown.html">Migrating to Blogdown</a></h3>
+      <p>I’m moving the blog from pure Hugo to the Hugo-based Blogdown. If I’ve done this right, you shouldn’t notice any difference.</p>
+      <p class="more"><a href="2018-02-26-blogdown.html">Continue reading<span class="visually-hidden"> “Migrating to Blogdown”</span> <span aria-hidden="true">→</span></a></p>
+    </article>
+
+    <!-- ============ ALL POSTS: every post, grouped by year, newest first ============ -->
+    <h2>All posts</h2>
+
+    <h3 class="year">2020</h3>
+    <ul class="archive">
+      <li><span class="meta">April 30</span> <a href="2020-04-30-pandoc-bbedit.html">Calling Pandoc from BBEdit</a></li>
+      <li><span class="meta">April 30</span> <a href="2020-04-30-pandoc-letterhead.html">Letterhead for Pandoc</a></li>
+    </ul>
+
+    <h3 class="year">2018</h3>
+    <ul class="archive">
+      <li><span class="meta">February 26</span> <a href="2018-02-26-blogdown.html">Migrating to Blogdown</a></li>
+    </ul>
+
+    <h3 class="year">2017</h3>
+    <ul class="archive">
+      <li><span class="meta">May 22</span> <a href="2017-05-22-climate-tweets.html">122,379 tweets about climate change</a></li>
+      <li><span class="meta">April 5</span> <a href="2017-04-05-ggplot-multiple-responses.html">Plotting multiple response variables in ggplot2</a></li>
+      <li><span class="meta">April 4</span> <a href="2017-04-04-qualtrics-import.html">Reproducibly getting rid of Qualtrics cruft</a></li>
+    </ul>
+
+    <h3 class="year">2016</h3>
+    <ul class="archive">
+      <li><span class="meta">June 14</span> <a href="2016-06-14-dplyr-rename.html">Using dplyr and pipes to rename variables</a></li>
+      <li><span class="meta">April 28</span> <a href="2016-04-28-mean-proportions.html">Using operators and mean() to summarize Likert data</a></li>
+    </ul>
+
+    <h3 class="year">2015</h3>
+    <ul class="archive">
+      <li><span class="meta">December 2</span> <a href="2015-12-02-monthly-mean-weather.html">Monthly mean weather data</a></li>
+      <li><span class="meta">October 24</span> <a href="2015-10-24-visualizing-odds-ratios.html">Visualizing odds ratios</a></li>
+      <li><span class="meta">July 15</span> <a href="2015-07-15-dot-plot-cis.html">Visualizing confidence intervals in dot plots</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>HTML and CSS, <a href="https://jeffhuang.com/designed_to_last/">designed to last</a>.</p>
+  </footer>
+</body>
+</html>

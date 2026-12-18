@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using dplyr and pipes to rename variables · Stuart Carlton</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- Archived from https://www.jscarlton.net/post/2016-06-14dplyrRename/ -->
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <div class="masthead">
+      <a class="site-name" href="../index.html">Stuart Carlton</a>
+      <span class="profiles">
+        <a href="https://github.com/jscarlton/"><img src="../files/icons/github.svg" alt="GitHub" width="22" height="22"></a>
+        <a href="https://scholar.google.com/citations?user=mdHWuPcAAAAJ&amp;hl=en"><img src="../files/icons/googlescholar.svg" alt="Google Scholar" width="22" height="22"></a>
+      </span>
+    </div>
+    <nav aria-label="Main">
+      <a href="../lab.html">Lab</a>
+      <a href="../research.html">Research</a>
+      <a href="../papers.html">Publications</a>
+      <a href="../talks.html">Talks</a>
+      <a href="./">Blog</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="post">
+    <h1>Using dplyr and pipes to rename variables</h1>
+    <p class="meta">Jun 14, 2016 · <a href="./">All posts</a></p>
+<p>One of the primary things that slows me down in R is data management. In a typical analysis, I&rsquo;ll import a raw csv file, perform some data management tasks (anonymizing survey responses, renaming variables, recoding, etc.), and export a new csv file with the cleaned data. I still struggle to do this as efficiently in R as I can in Stata.</p>
+
+<p>Here&rsquo;s <code>dplyr</code> to the rescue when it comes to renaming variables. By using the <a href="https://stat545.com/block009_dplyr-intro.html#meet-the-new-pipe-operator">pipe operator (%&gt;%)</a>, I can quickly rename a bunch of variables in a way that is surprisingly readable. You can stack a bunch of dplyr commands in a row, too, knocking out a bunch of data management tasks at once.</p>
+
+<p>Here&rsquo;s a quick example. First, I&rsquo;ll load dplyr and create a test dataframe. For grins, I&rsquo;ll use Purdue and New Orleans Saints star Drew Brees&rsquo; NFL passing stats from 2006–2015, which I happen to have sitting on my hard drive:</p>
+
+<pre tabindex="0"><code><code>library(dplyr)
+
+breesus &lt;- data.frame(
+    V1 = c(2006,2007,2008,2009,2010,2011,2012,2013,2014,2015),
+    V2 = c(356,440,413,363,448,468,422,446,456,428),
+    V3 = c(554,652,635,514,658,657,670,650,659,627),
+    V4 = c(26,28,34,34,33,46,43,39,33,32)
+    )
+</code>
+</code></pre>
+
+<p>Now, use the pipe operator to rename all 4 variables into something more descriptive. Notice how readable and straightforward this is.</p>
+
+<pre tabindex="0"><code><code>breesus &lt;- breesus %&gt;%
+    rename(year = V1) %&gt;%
+    rename(completions = V2) %&gt;%
+    rename(attempts = V3) %&gt;%
+    rename(touchdowns = V4)
+</code>
+</code></pre>
+
+<p>Check breesus to see if it worked:</p>
+
+<pre tabindex="0"><code><code>names(breesus)
+
+## [1] &quot;year&quot;   &quot;completions&quot;   &quot;attempts&quot;  &quot;touchdowns&quot;
+</code>
+</code></pre>
+
+<h2 id="update-2017-03-23">UPDATE 2017-03-23</h2>
+
+<p>Of course, you don&rsquo;t need to pipe each of those separately&hellip;you can just use one pipe and commas to keep them readable while typing less:</p>
+
+<pre tabindex="0"><code><code>breesus &lt;- breesus %&gt;%
+    rename(year = V1,
+           completions = V2,
+           attempts = V3,
+           touchdowns = V4
+           )
+</code>
+</code></pre>
+
+<p>I try to get less dumb about R each year :)</p>
+
+<p>And, for the fun of it:</p>
+
+<pre tabindex="0"><code><code>library(ggplot2)
+ggplot(breesus, aes(x = year, y = 100 * completions/attempts)) +
+  geom_line(linetype = &quot;dashed&quot;) +
+  geom_point(aes(color = touchdowns), size = 3) +
+  ylab(&quot;Completion Percentage&quot;) +
+  xlab(&quot;Year&quot;) +
+  scale_x_continuous(breaks = c(2006,2007,2008,2009,2010,2011,2012,2013,2014,2015)) +
+  theme_minimal()
+</code>
+</code></pre>
+
+<p><img src="../files/blog/breesusComps.png" width="2099" height="2099" alt="Line chart of Drew Brees' completion percentage by year, 2006 to 2015, with dots shaded by touchdowns. It zigzags between about 63 and 71 percent: lowest around 63 in 2012 and about 64 in 2006, highest about 71 in 2011, which was also his top touchdown year at 46."></p>
+    <nav class="post-nav" aria-label="Older and newer posts">
+      <a class="older" href="2016-04-28-mean-proportions.html"><span aria-hidden="true">← </span>Older: Using operators and mean() to summarize Likert data</a>
+      <a class="newer" href="2017-04-04-qualtrics-import.html">Newer: Reproducibly getting rid of Qualtrics cruft<span aria-hidden="true"> →</span></a>
+    </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p>HTML and CSS, <a href="https://jeffhuang.com/designed_to_last/">designed to last</a>.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reproducibly getting rid of Qualtrics cruft · Stuart Carlton</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- Archived from https://www.jscarlton.net/post/2017-04-04QualtricsImport/ -->
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <div class="masthead">
+      <a class="site-name" href="../index.html">Stuart Carlton</a>
+      <span class="profiles">
+        <a href="https://github.com/jscarlton/"><img src="../files/icons/github.svg" alt="GitHub" width="22" height="22"></a>
+        <a href="https://scholar.google.com/citations?user=mdHWuPcAAAAJ&amp;hl=en"><img src="../files/icons/googlescholar.svg" alt="Google Scholar" width="22" height="22"></a>
+      </span>
+    </div>
+    <nav aria-label="Main">
+      <a href="../lab.html">Lab</a>
+      <a href="../research.html">Research</a>
+      <a href="../papers.html">Publications</a>
+      <a href="../talks.html">Talks</a>
+      <a href="./">Blog</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="post">
+    <h1>Reproducibly getting rid of Qualtrics cruft</h1>
+    <p class="meta">Apr 4, 2017 · <a href="./">All posts</a></p>
+<h2 id="the-problem-qualtrics-cruft">The problem: Qualtrics cruft</h2>
+
+<p><a href="https://www.qualtrics.com">Qualtrics</a> is the best online survey software I&rsquo;ve used. However, when I export CSV files from a Qualtrics survey, the first three rows are filled with cruft that makes it a bit hard to analyze the data in R: variable names, longform question wording, and so-on. Because of these lines, R interprets each column as a factor (or a character if you use <a href="https://www.tidyverse.org">the tidyverse&rsquo;s</a> <code>read_csv</code>), which screws up further analysis.</p>
+
+<h2 id="two-bad-solutions">Two bad solutions</h2>
+
+<h3 id="1-excel-is-not-reproducible">1. Excel is not reproducible</h3>
+
+<p>One quick and easy option is to just edit out the junk in Excel. However, I&rsquo;d rather do it in R because (1) when in doubt, I&rsquo;d prefer to keep it reproducible, and (2) I&rsquo;d rather not edit the CSV directly in case I need that information later.</p>
+
+<h3 id="2-skipping-the-lines-leaves-out-variable-names">2. Skipping the lines leaves out variable names</h3>
+
+<p>I could just import this into R using the <code>skip = 3</code> option in <code>read_csv()</code>*. However, this omits the first line, which contains the variable names. The variable names are useful, especially if you took time to rename them in Qualtrics when you created the survey.</p>
+
+<p>*<em>Note: I use read_csv in this post, but it should work with read.csv, as well. At least I think :)</em></p>
+
+<p>As best as I can tell, there&rsquo;s no way to have <code>read_csv</code> read the first line for variable names, skip 2 lines, and then read the rest of the data. So here&rsquo;s a solution that I hacked together.</p>
+
+<h2 id="the-less-bad-solution-import-the-variable-names-separately">The less-bad solution: import the variable names separately</h2>
+
+<p>The solution I came up with is to import the column names separately and use them when importing the actual data. The basic steps are as follows:</p>
+
+<ol>
+<li>Import the variable names from the downloaded CSV using <code>read_csv</code></li>
+<li>Convert the variable names into a character vector using <code>unlist</code></li>
+<li>Import the data, skipping the 3 lines of cruft and using the variable names as column names.</li>
+</ol>
+
+<p>Here&rsquo;s the solution in code:</p>
+
+<pre tabindex="0"><code><code># load the tidyverse package for read_csv. This isn't necessary if you're
+# using read.csv.
+
+library(tidyverse)
+
+# create a test csv with 3 lines of cruft and 5 observations of
+# 2 variables
+
+testCSV &lt;- (&quot;goodUse,presenterKnowledgeable,presentedWell
+cruft,junk,text
+more cruft,more junk,more text
+4,3,2
+5,5,2
+5,5,5
+2,3,1
+1,4,5&quot;)
+
+# load just the column names and use unlist to convert to a character
+# vector.
+# use n_max = 1 to load only the first row and col_names = FALSE to make
+# sure read_csv doesn't interpret the first row as column names.
+
+variable_names &lt;- unlist(read_csv(testCSV, n_max = 1, col_names = FALSE))
+
+# Read the file again to get the data.
+# Use skip = 3 to skip the 3 lines of cruft and use
+# col_names = variable_names to assign variable names.
+
+decrufted_data &lt;- read_csv(testCSV, skip = 3, col_names = variable_names)
+
+&gt; decrufted_data
+
+# A tibble: 5 × 3
+  goodUse presenterKnowledgeable presentedWell
+    &lt;int&gt;                  &lt;int&gt;         &lt;int&gt;
+1       4                      3             2
+2       5                      5             2
+3       5                      5             5
+4       2                      3             1
+5       1                      4             5
+
+
+
+# Boom! Now analyze as you see fit.
+</code>
+</code></pre>
+
+<h2 id="a-bonus-wrap-it-all-up-in-a-function">A bonus: wrap it all up in a function</h2>
+
+<p>Here&rsquo;s the same thing as a function. I&rsquo;m going to stick this in my personal package (see <a href="https://hilaryparker.com/2014/04/29/writing-an-r-package-from-scratch/">Hilary Parker&rsquo;s post</a> to get started on making your own packages) to use in the future.</p>
+
+<pre tabindex="0"><code><code>decruftQ &lt;- function(input_csv){
+  require(tidyverse)
+  colnamesQ &lt;- unlist(read_csv(input_csv,n_max = 1, col_names = FALSE))
+  output_data &lt;- read_csv(input_csv, skip = 3, col_names = colnamesQ)
+  return(output_data)
+  }
+</code>
+</code></pre>
+    <nav class="post-nav" aria-label="Older and newer posts">
+      <a class="older" href="2016-06-14-dplyr-rename.html"><span aria-hidden="true">← </span>Older: Using dplyr and pipes to rename variables</a>
+      <a class="newer" href="2017-04-05-ggplot-multiple-responses.html">Newer: Plotting multiple response variables in ggplot2<span aria-hidden="true"> →</span></a>
+    </nav>
+    </article>
+  </main>
+
+  <footer>
+    <p>HTML and CSS, <a href="https://jeffhuang.com/designed_to_last/">designed to last</a>.</p>
+  </footer>
+</body>
+</html>
