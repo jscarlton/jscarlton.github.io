@@ -25,7 +25,7 @@
       <a href="research.html">Research</a>
       <a href="papers.html">Publications</a>
       <a href="talks.html">Talks</a>
-      <a href="writing.html">Writing</a>
+      <a href="blog.html">Blog</a>
       <a href="cv.html">CV</a>
     </nav>
   </header>
@@ -33,7 +33,7 @@
   <main id="main">
     <article class="post">
     <h1>Calling Pandoc from BBEdit</h1>
-    <p class="meta">Apr 30, 2020 · <a href="writing.html#blog">All posts</a></p>
+    <p class="meta">Apr 30, 2020 · <a href="blog.html">All posts</a></p>
 <p>While I was <a href="blog-pandoc-letterhead.html">futzing with letterheads</a>, I also wrote a very quick shell script to convert the current file in BBEdit (my text edtor of choice<sup class="footnote-ref" id="fnref:BBEdit-is-Mac-on"><a href="#fn:BBEdit-is-Mac-on">1</a></sup>) to a pdf. Here&rsquo;s the entire script:</p>
 
 <pre tabindex="0"><code>#!/bin/bash
@@ -55,6 +55,9 @@ pandoc -o &quot;${BB_DOC_PATH%%.*}&quot;.pdf &quot;$BB_DOC_PATH&quot;  --pdf-eng
 <li id="fn:BBEdit-is-Mac-on">BBEdit is Mac-only, so you&rsquo;ll have to adapt it if you&rsquo;re using a different OS <a class="footnote-return" href="#fnref:BBEdit-is-Mac-on"><span aria-label="Back to text">↩</span></a></li>
 </ol>
 </div>
+    <nav class="post-nav" aria-label="Older and newer posts">
+      <a class="older" href="blog-pandoc-letterhead.html"><span aria-hidden="true">← </span>Older: Letterhead for Pandoc</a>
+    </nav>
     </article>
   </main>
 

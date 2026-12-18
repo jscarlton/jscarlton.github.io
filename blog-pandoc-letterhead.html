@@ -25,7 +25,7 @@
       <a href="research.html">Research</a>
       <a href="papers.html">Publications</a>
       <a href="talks.html">Talks</a>
-      <a href="writing.html">Writing</a>
+      <a href="blog.html">Blog</a>
       <a href="cv.html">CV</a>
     </nav>
   </header>
@@ -33,7 +33,7 @@
   <main id="main">
     <article class="post">
     <h1>Letterhead for Pandoc</h1>
-    <p class="meta">Apr 30, 2020 · <a href="writing.html#blog">All posts</a></p>
+    <p class="meta">Apr 30, 2020 · <a href="blog.html">All posts</a></p>
 <p>After meaning to for years, I finally sat down and made a <a href="https://pandoc.org">Pandoc</a> letterhead template. More accurately, I needed one for a support letter I was writing and I adapted <a href="https://blog.hartleygroup.org/2015/08/01/a-pandoc-template-for-letterhead/">this template from Scott Hartley</a>.</p>
 <p>If you aren’t familiar with Markdown, Pandoc, and LaTeX, that’s fine (better, probably): just close this tab and wait 2 years for my next post. If you aren’t familiar but you are a social scientist, it might be worth skimming Kieran Healy’s <em><a href="https://plain-text.co">Plain Person’s Guide to Plain Text Social Science</a></em>.</p>
 <p>If you are familiar, you can grab the template from <a href="https://github.com/jscarlton/letterhead">Github</a>. You’ll need to structure your letter a bit to make sure all of the requisite parts get included. Specifically, you’ll want to include a metadata block at the top of your letter and include the right header info.</p>
@@ -61,6 +61,10 @@ cc:
 | Anywhere, IN 12345</code></pre>
 <p><code>\today</code> prints today’s date and the lines prefaced with <code>|</code> create the address block for the recipient.</p>
 <p>That’s about it. Call that template from Pandoc when you’re converting to pdf and you’ll have a <a href="files/blog/letterhead-example.pdf">nicely formatted letter</a>, ready to go!</p>
+    <nav class="post-nav" aria-label="Older and newer posts">
+      <a class="older" href="blog-blogdown.html"><span aria-hidden="true">← </span>Older: Migrating to Blogdown</a>
+      <a class="newer" href="blog-pandoc-bbedit.html">Newer: Calling Pandoc from BBEdit<span aria-hidden="true"> →</span></a>
+    </nav>
     </article>
   </main>
 
