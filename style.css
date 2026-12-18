@@ -248,3 +248,4 @@ nav.post-nav {
 }
 nav.post-nav a { margin-right: 0; text-decoration: underline; }
 nav.post-nav .newer { margin-left: auto; text-align: right; }
+.post hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0 1rem; }
